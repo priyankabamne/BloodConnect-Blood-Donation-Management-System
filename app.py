@@ -149,8 +149,8 @@ def login():
 
 # 3. DONOR REGISTRATION
 def send_welcome_email(to_email, full_name, blood_group):
-    SENDER_EMAIL = os.environ.get("MAIL_EMAIL")
-    APP_PASSWORD = os.environ.get("MAIL_PASSWORD")
+    SENDER_EMAIL = "priyankabamne08@gmail.com"
+    APP_PASSWORD = "xeqmtvnyobcrwrhu"
 
     msg = EmailMessage()
     msg["Subject"] = "Welcome to BloodConnect - Registration Successful!"
@@ -263,6 +263,7 @@ def delete_record(record_id):
 def admin_logout():
     session.pop("admin_logged_in", None)
     return redirect(url_for("login"))
+
 
 @app.route("/uploads/<filename>")
 def uploaded_file(filename):
@@ -436,6 +437,22 @@ def download_medical_report():
     pdf_buffer = io.BytesIO()
     pisa.CreatePDF(io.BytesIO(report_html.encode("utf-8")), dest=pdf_buffer)
     pdf_bytes = pdf_buffer.getvalue()
+
+    try:
+        SENDER_EMAIL = "your_email@gmail.com"
+        APP_PASSWORD = "abcdefghijklmnop"
+        msg = EmailMessage()
+        msg["Subject"] = "Your BloodConnect Official Medical Report"
+        msg["From"] = f"BloodConnect System <{SENDER_EMAIL}>"
+        msg["To"] = donor_data["email"]
+        msg.set_content(f"Hello {donor_data['full_name']},\n\nPlease find your official Haematology and Blood Typing report attached to this email.")
+        msg.add_attachment(pdf_bytes, maintype="application", subtype="pdf", filename="BloodConnect_Report.pdf")
+
+        with smtplib.SMTP_SSL("https://gmail.com", 465) as smtp:
+            smtp.login(SENDER_EMAIL, APP_PASSWORD)
+            smtp.send_message(msg)
+    except Exception as e:
+        print("Report Email Error:", e)
 
     return send_file(
         io.BytesIO(pdf_bytes),
