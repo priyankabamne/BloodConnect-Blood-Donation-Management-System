@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block title %}BloodConnect | Home{% endblock %}
+
+{% block content %}
+<!-- 1. HERO SECTION -->
+<section id="home" class="hero-section">
+    <div class="hero-container">
+        <div class="hero-text">
+            <h1>Donate Blood, Save Lives.</h1>
+            <p>Your single donation can save up to three lives. Join thousands of heroes who make a difference every day through BloodConnect.</p>
+            
+            <ul class="hero-checklist">
+                <li><span>✔</span> Safe and Professional Process</li>
+                <li><span>✔</span> Free Health Checkup Included</li>
+                <li><span>✔</span> Make a Difference Today</li>
+            </ul>
+
+            <a href="{{ url_for('donor') }}" class="btn-red btn-large">Donate Blood Today</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='img/hero.jpg') }}" alt="Blood Donation">
+        </div>
+    </div>
+</section>
+
+<!-- 2. ABOUT US & IMPACT STATS CARDS -->
+<section id="about" class="section-white">
+    <div class="container text-center">
+        <h2 class="section-title">About BloodConnect</h2>
+        <p class="section-subtitle">
+            BloodConnect is a centralized Digital Blood Bank Management System dedicated to bridging the gap between generous donors, diligent healthcare staff, and hospitals in critical need.
+        </p>
+        <p class="section-subtitle" style="margin-top: -22px;">
+            Our mission is to digitalize the lifecycle of a blood bag—from the moment of donation to transfusion. By automating inventory tracking, monitoring expiration dates, and prioritizing urgent hospital requests, we ensure that every drop of blood is safely managed to save lives and prevent wastage.
+        </p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>12,460+</h3>
+                <p>Lives Saved</p>
+            </div>
+            <div class="stat-card">
+                <h3>35,200+</h3>
+                <p>Units Collected</p>
+            </div>
+            <div class="stat-card">
+                <h3>7,800+</h3>
+                <p>Registered Donors</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. HOW IT WORKS? -->
+<section id="how-it-works" class="section-tint">
+    <div class="container text-center">
+        <h2 class="section-title">How It Works?</h2>
+        <p class="section-subtitle">Just 4 Simple Steps to Help Save a Life</p>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-badge">1</div>
+                <h4>Fill the Form</h4>
+                <p>Complete our simple registration form with your basic information and medical history.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-badge">2</div>
+                <h4>Get Verified</h4>
+                <p>Our medical team will review your information and verify your eligibility to donate.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-badge">3</div>
+                <h4>Get Notified</h4>
+                <p>Receive notification when your blood type is needed or for scheduled donation appointments.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-badge">4</div>
+                <h4>Save a Life</h4>
+                <p>Visit our center and donate blood. The entire process takes less than an hour.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. VOICES FROM OUR HEROES -->
+<section class="section-white">
+    <div class="container text-center">
+        <h2 class="section-title">Voices from Our Heroes</h2>
+        <div class="testimonials-grid">
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Donating blood has been one of the most rewarding experiences. Knowing that my donation could save lives makes me feel like a real hero."</p>
+                <div class="reviewer">
+                    <div class="avatar-circle">S</div>
+                    <div><strong>Aaditya Sharma</strong><span>Regular Donor</span></div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"The staff is professional and caring. The process was quick and painless. Highly recommend everyone to donate blood!"</p>
+                <div class="reviewer">
+                    <div class="avatar-circle">R</div>
+                    <div><strong>Akshay Hande</strong><span>First-time Donor</span></div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"I've been donating for 5 years now. It's amazing how something so simple can make such a huge impact on someone's life."</p>
+                <div class="reviewer">
+                    <div class="avatar-circle">S</div>
+                    <div><strong>Pritesh Varma</strong><span>10+ Donations</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. BENEFITS OF DONATING BLOOD -->
+<section id="benefits" class="section-tint">
+    <div class="container">
+        <h2 class="section-title text-center">Benefits of Donating Blood</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <h3>❤️Health Boosts</h3>
+                <ul>
+                    <li><span>✔</span> Free health screening and blood test before donation</li>
+                    <li><span>✔</span> Reduces risk of heart disease by maintaining iron levels</li>
+                    <li><span>✔</span> Stimulates production of new blood cells</li>
+                    <li><span>✔</span> Burns calories and promotes overall health</li>
+                </ul>
+            </div>
+            <div class="benefit-card">
+                <h3>😊Emotional Uplift</h3>
+                <ul>
+                    <li><span>✔</span> Feel good knowing you've helped save lives</li>
+                    <li><span>✔</span> Boost mental well-being through altruistic action</li>
+                    <li><span>✔</span> Connect with a community of caring individuals</li>
+                    <li><span>✔</span> Create a positive impact on society</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. FAQS SECTION -->
+<section id="faq" class="section-white">
+    <div class="container faq-container">
+        <h2 class="section-title text-center">FAQs</h2>
+        
+        <details class="faq-item">
+            <summary>Q1. Who is eligible to donate blood?</summary>
+            <p>Generally, healthy individuals aged 18–65, weighing at least 50kg, can donate blood. Donors should be free from any infections, chronic illnesses, or recent tattoos/piercings (within 6 months).</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Q2. How often can I donate blood?</summary>
+            <p>You can donate whole blood every 12 weeks (3 months). This allows your body enough time to replenish the donated blood cells.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Q3. Does donating blood hurt?</summary>
+            <p>You may feel a quick pinch when the needle is inserted, similar to a routine blood test, followed by a comfortable donation process.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Q4. How long does the donation procedure take?</summary>
+            <p>The actual blood donation takes about 8–10 minutes, while the entire visit (including registration and mini-checkup) takes 30–45 minutes.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Q5. What should I do before donating?</summary>
+            <p>Drink plenty of water, eat a healthy iron-rich meal, and get a good night's sleep before your appointment.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Q6. Can I donate if I have a cold or flu?</summary>
+            <p>No, you should wait until you are completely recovered and symptom-free for at least 7 days before donating blood.</p>
+        </details>
+    </div>
+</section>
+
+<!-- 7. RED CALL-TO-ACTION BANNER (EXACT BLOODCARE TEXT) -->
+<section id="contact" class="cta-banner">
+    <h2>Get Free Consultation on Your Project!</h2>
+    <p>Ready to make a difference? Join our community of lifesavers today.</p>
+    <a href="{{ url_for('donor') }}" class="btn-white">Contact Us Now</a>
+</section>
+
+<!-- 8. RED 4-COLUMN FOOTER -->
+<footer class="footer">
+    <div class="container footer-grid">
+        <div>
+            <h3>🩸BloodConnect</h3>
+            <p>Connecting donors with those in need. Every donation saves up to three lives.</p>
+        </div>
+        <div>
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="{{ url_for('index') }}#home">Home</a></li>
+                <li><a href="{{ url_for('index') }}#about">About</a></li>
+                <li><a href="{{ url_for('index') }}#how-it-works">How It Works</a></li>
+                <li><a href="{{ url_for('index') }}#benefits">Benefits</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Support</h4>
+            <ul>
+                <li><a href="{{ url_for('index') }}#faq">FAQ</a></li>
+                <li><a href="{{ url_for('login') }}">Login Portal</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Contact Info</h4>
+            <p>📞 104/011-23359338</p>
+            <p>✉️ support@bloodconnect.org</p>
+            <p>📍 Pune, Maharashtra, India</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 BloodConnect. All rights reserved.</p>
+    </div>
+    {% endblock %}

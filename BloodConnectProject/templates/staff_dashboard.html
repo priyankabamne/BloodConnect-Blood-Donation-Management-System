@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard | BloodConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/staff.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="dashboard-nav">
+        <div class="logo"><i class="fas fa-user-nurse"></i> Staff Portal</div>
+        <div class="user-info">
+            <span>Logged in as: Staff-042</span>
+            <a href="{{ url_for('portal_logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <ul id="menu">
+                <li class="active" data-target="overview"><i class="fas fa-chart-line"></i> Overview</li>
+                <li data-target="log-donation"><i class="fas fa-syringe"></i> Log Donation</li>
+                <li data-target="storage-units"><i class="fas fa-snowflake"></i> Storage Units</li>
+                <li data-target="pending-requests"><i class="fas fa-file-medical-alt"></i> Fulfill Requests</li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div style="background:#d4edda; color:#155724; padding:12px; border-radius:6px; margin-bottom:20px; font-weight:600;">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <!-- 1. OVERVIEW -->
+            <section id="overview" class="view-section active">
+                <h2>Shift Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h3>Donations Logged</h3>
+                        <div class="stat-value">{{ total_donations }}</div>
+                    </div>
+                    <div class="stat-box alert">
+                        <h3>Temp Alerts</h3>
+                        <div class="stat-value">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Pending Requests</h3>
+                        <div class="stat-value">{{ requests_list|length }}</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. LOG DONATION -->
+            <section id="log-donation" class="view-section hidden">
+                <h2>Log New Blood Donation</h2>
+                <div class="form-card">
+                    <form id="donationForm" action="{{ url_for('log_donation') }}" method="POST">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Donor ID (Integer) *</label>
+                                <input type="number" id="donorId" name="donorId" required placeholder="e.g., 1">
+                            </div>
+                            <div class="input-group">
+                                <label>Blood Type *</label>
+                                <select id="bagBloodType" name="bagBloodType" required>
+                                    <option value="" disabled selected>Verify Type</option>
+                                    <option value="A+">A+</option><option value="A-">A-</option>
+                                    <option value="B+">B+</option><option value="B-">B-</option>
+                                    <option value="O+">O+</option><option value="O-">O-</option>
+                                    <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Volume (ml) *</label>
+                                <input type="number" id="volume" name="volume" required value="450" min="100" max="600">
+                            </div>
+                            <div class="input-group">
+                                <label>Assign Storage Unit *</label>
+                                <select id="storageUnit" name="storageUnit" required>
+                                    <option value="" disabled selected>Select Fridge/Freezer</option>
+                                    <option value="Fridge-A">Fridge-A (Safe Temp)</option>
+                                    <option value="Fridge-B">Fridge-B (Safe Temp)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="primary-btn">Save & Generate Bag ID</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 3. STORAGE UNITS -->
+            <section id="storage-units" class="view-section hidden">
+                <h2>Manage Storage Units</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Unit ID</th>
+                            <th>Location</th>
+                            <th>Current Temp</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Fridge-A</td>
+                            <td>Main Lab</td>
+                            <td>4°C</td>
+                            <td><span class="badge safe">Optimal</span></td>
+                            <td><button class="action-btn" onclick="updateTemp('Fridge-A')">Update Temp</button></td>
+                        </tr>
+                        <tr>
+                            <td>Fridge-B</td>
+                            <td>Surgical Wing</td>
+                            <td>8°C</td>
+                            <td><span class="badge warning">Warning</span></td>
+                            <td><button class="action-btn" onclick="updateTemp('Fridge-B')">Update Temp</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 4. FULFILL REQUESTS -->
+            <section id="pending-requests" class="view-section hidden">
+                <h2>Pending Hospital Requests</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Hospital</th>
+                            <th>Blood Type</th>
+                            <th>Urgency</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if requests_list %}
+                            {% for row in requests_list %}
+                            <tr>
+                                <td>#REQ-{{ row.id }}</td>
+                                <td>{{ row.hospital_name }}</td>
+                                <td><span style="font-weight: bold; color: #e74c3c;">{{ row.blood_group }}</span></td>
+                                <td>
+                                    <span class="badge {{ 'critical' if 'Critical' in row.urgency else 'warning' }}">
+                                        {{ row.urgency }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <form action="{{ url_for('fulfill_request') }}" method="POST" style="margin:0;">
+                                        <input type="hidden" name="request_id" value="{{ row.id }}">
+                                        <input type="hidden" name="blood_type" value="{{ row.blood_group }}">
+                                        <button type="submit" class="action-btn assign">Assign Bag</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 20px; color: #7f8c8d;">No pending requests. Inventory is secure.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/staff.js') }}"></script>
+</body>
+</html>

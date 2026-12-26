@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Donor Portal | BloodConnect{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/donor.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">❤️BloodConnect Portal</div>
+        <ul class="sidebar-menu">
+            <li class="menu-item active" data-tab="tab-overview">📊 Dashboard</li>
+            <li class="menu-item" data-tab="tab-history">🩸Donation History</li>
+            <li class="menu-item" data-tab="tab-profile">⚙️Profile Settings</li>
+        </ul>
+        <div class="sidebar-logout">
+            <a href="{{ url_for('donor_logout') }}" class="btn-logout">Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main">
+        <!-- TAB 1: DASHBOARD OVERVIEW -->
+        <div id="tab-overview" class="tab-content active">
+            <div class="welcome-banner">
+                <h2>Welcome back, {{ donor.full_name }}!</h2>
+                <p>Your Official Donor ID: <strong>#BC-{{ donor.id }}</strong>. Thank you for your continued support.</p>
+            </div>
+
+            <div class="donor-stats">
+                <div class="d-stat-card">
+                    <span>Blood Type</span>
+                    <h3 class="text-red">{{ donor.blood_group }}</h3>
+                </div>
+                <div class="d-stat-card">
+                    <span>Total Donations</span>
+                    <h3>{{ 1 if donor.last_donated else 0 }}</h3>
+                </div>
+                <div class="d-stat-card">
+                    <span>Verification Status</span>
+                    <h3 class="{{ 'text-green' if donor.status == 'Verified' else 'text-orange' }}">{{ donor.status }}</h3>
+                </div>
+            </div>
+
+                        <!-- Card 1: Download Medical Report -->
+            <div class="action-card">
+                <h4>Your Official Medical Records</h4>
+                <p>You can download your verified health/screening report anytime. A copy is also emailed to you.</p>
+                <a href="{{ url_for('download_medical_report') }}" class="btn-dark">⬇️Download Medical Report</a>
+            </div>
+
+
+            <div class="action-card">
+                <h4>Ready to donate again?</h4>
+                <p>Based on your profile, you can check urgent hospital needs or nearby blood requests anytime.</p>
+                <a href="{{ url_for('search') }}" class="btn-red-sm">Check Blood Availability</a>
+            </div>
+        </div>
+
+        <!-- TAB 2: DONATION HISTORY -->
+        <div id="tab-history" class="tab-content">
+            <div class="action-card">
+                <h4>Your Donation History</h4>
+                <table class="clean-table">
+                    <thead>
+                        <tr>
+                            <th>Record ID</th>
+                            <th>Blood Type</th>
+                            <th>Last Donated</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#BC-{{ donor.id }}</td>
+                            <td><strong>{{ donor.blood_group }}</strong></td>
+                            <td>{{ donor.last_donated or 'Not yet donated' }}</td>
+                            <td>{{ donor.status }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: PROFILE SETTINGS -->
+        <div id="tab-profile" class="tab-content">
+            <div class="action-card">
+                <h4>Profile Details</h4>
+                <p><strong>Full Name:</strong> {{ donor.full_name }}</p>
+                <p><strong>Email:</strong> {{ donor.email }}</p>
+                <p><strong>Phone:</strong> {{ donor.phone }}</p>
+                <p><strong>Age:</strong> {{ donor.age }} Years</p>
+                <p><strong>Location:</strong> {{ donor.town }}, {{ donor.district }}, {{ donor.state }}</p>
+                <p style="margin-top: 12px; font-size: 13px; color: #64748B;">* Contact the hospital administrator to update your medical or verification records.</p>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{{ url_for('static', filename='js/donor.js') }}"></script>
+{% endblock %}

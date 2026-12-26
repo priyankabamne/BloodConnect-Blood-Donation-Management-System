@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BloodConnect{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block page_css %}{% endblock %}
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo">🩸BloodConnect</a>
+            
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}#home">Home</a>
+                <a href="{{ url_for('index') }}#about">About</a>
+                <a href="{{ url_for('index') }}#how-it-works">How It Works</a>
+                <a href="{{ url_for('index') }}#benefits">Benefits</a>
+                <a href="{{ url_for('index') }}#faq">FAQ</a>
+                <a href="{{ url_for('index') }}#contact">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="{{ url_for('donor') }}" class="btn-red">Donate Now</a>
+                <a href="{{ url_for('login') }}" class="btn-outline">Login Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+        <script>
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const sections = document.querySelectorAll('section[id]');
+
+        // 1. Click karne par Red Line set kare
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(l => l.classList.remove('active-link'));
+                this.classList.add('active-link');
+            });
+        });
+
+        // 2. Scroll karte samay apne aap current section ke tab par Red Line le jaye
+        window.addEventListener('scroll', () => {
+            let currentSectionId = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 130;
+                const sectionHeight = section.offsetHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+                currentSectionId = 'contact';
+            }
+
+            if (currentSectionId) {
+                navLinks.forEach(link => {
+                    link.classList.remove('active-link');
+                    if (link.getAttribute('href').includes('#' + currentSectionId)) {
+                        link.classList.add('active-link');
+                    }
+                });
+            }
+        });
+
+        // Page load hote hi Home par Red Line set rakhe
+        if (window.location.pathname === '/' && !window.location.hash && navLinks.length > 0) {
+            navLinks[0].classList.add('active-link');
+        }
+    </script>
+
+    {% block page_js %}{% endblock %}
+
+</body>
+</html>

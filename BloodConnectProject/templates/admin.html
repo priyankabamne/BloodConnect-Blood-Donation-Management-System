@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | BloodConnect{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+    <div class="admin-container">
+        <div class="admin-header">
+            <div>
+                <h2>🛡️System Administrator Dashboard</h2>
+                <p>Manage blood stock, verify donors, and monitor emergency hospital requests</p>
+            </div>
+            <a href="{{ url_for('admin_logout') }}" class="btn-logout">Logout Admin</a>
+        </div>
+
+        <!-- Live Blood Stock Grid -->
+        <h3 class="sub-heading">Live Verified Blood Stock (Units)</h3>
+        <div class="stock-grid">
+            {% for bg, count in stock.items() %}
+            <div class="stock-card">
+                <span class="bg-badge">{{ bg }}</span>
+                <h4>{{ count }} Units</h4>
+                <small class="{{ 'text-green' if count > 0 else 'text-red' }}">
+                    {{ 'Available' if count > 0 else 'Out of Stock' }}
+                </small>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- All Donor & Receiver Records Table -->
+        <div class="table-card">
+            <div class="table-top">
+                <h3>Donor & Emergency Request Records</h3>
+                <input type="text" id="adminSearch" placeholder="Search by name, blood group, or city...">
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table" id="recordsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Blood</th>
+                            <th>Phone</th>
+                            <th>Location</th>
+                            <th>Report</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in records %}
+                        <tr>
+                            <td>#{{ r.id }}</td>
+                            <td><strong>{{ r.full_name }}</strong><br><small>{{ r.email or '' }}</small></td>
+                            <td><span class="role-tag {{ r.role|lower }}">{{ r.role }}</span></td>
+                            <td><strong class="text-red">{{ r.blood_group }}</strong></td>
+                            <td>{{ r.phone }}</td>
+                            <td>{{ r.district }}, {{ r.state }}</td>
+                            <td>
+                                {% if r.report_filename %}
+                                    <a href="{{ url_for('uploaded_file', filename=r.report_filename) }}" target="_blank" class="link-view">View File</a>
+                                {% else %}
+                                    <span class="muted">None</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="status-pill {{ 'verified' if r.status == 'Verified' else 'pending' }}">
+                                    {{ r.status }}
+                                </span>
+                            </td>
+                            <td class="action-btns">
+                                {% if r.status != 'Verified' %}
+                                <form method="POST" action="{{ url_for('approve_record', record_id=r.id) }}" style="display:inline;">
+                                    <button type="submit" class="btn-approve">✔ Verify</button>
+                                </form>
+                                {% endif %}
+                                <form method="POST" action="{{ url_for('delete_record', record_id=r.id) }}" style="display:inline;" onsubmit="return confirm('Delete this record permanently?');">
+                                    <button type="submit" class="btn-delete">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

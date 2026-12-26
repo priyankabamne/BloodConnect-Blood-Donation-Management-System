@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard | BloodConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/manager.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="dashboard-nav">
+        <div class="logo"><i class="fas fa-chart-line"></i> Executive Analytics Portal</div>
+        <div class="user-info">
+            <span style="color: white;">Director Dashboard</span>
+            <a href="{{ url_for('portal_logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <ul id="menu">
+                <li class="active" data-target="overview"><i class="fas fa-chart-pie"></i> System Overview</li>
+                <li data-target="reports"><i class="fas fa-file-alt"></i> Analytics Reports</li>
+                <li onclick="alert('Staff management module active in Admin Portal!')"><i class="fas fa-users-cog"></i> Manage Staff</li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <!-- TAB 1: SYSTEM OVERVIEW -->
+            <section id="overview" class="view-section active">
+                <h2>System Overview</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-box" style="border-left: 5px solid #3498db;">
+                        <h3>Total Bags in Storage</h3>
+                        <div class="stat-value">{{ total_bags }}</div>
+                    </div>
+                    <div class="stat-box" style="border-left: 5px solid #2ecc71;">
+                        <h3>Life-Saving Requests Fulfilled</h3>
+                        <div class="stat-value">{{ total_fulfilled }}</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px; margin-bottom: 15px; color: #2c3e50;">Current Inventory Breakdown</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Blood Type</th>
+                            <th>Units Available</th>
+                            <th>Inventory Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if inventory %}
+                            {% for row in inventory %}
+                            <tr>
+                                <td><strong>{{ row.blood_group }}</strong></td>
+                                <td>{{ row.units }} Bags</td>
+                                <td>
+                                    {% if row.units <= 2 %}
+                                        <span class="badge critical">Critical Shortage</span>
+                                    {% else %}
+                                        <span class="badge safe">Healthy</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="3" style="text-align: center; color: red; font-weight: bold;">EMERGENCY: ZERO BLOOD IN STORAGE.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- TAB 2: ANALYTICS REPORTS -->
+            <section id="reports" class="view-section hidden">
+                <h2>Generate Blood Bank Report</h2>
+                <div class="form-card">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Select Report Type</label>
+                            <select id="reportType">
+                                <option value="monthly">Monthly Inventory Summary</option>
+                                <option value="shortage">Critical Shortage Audit</option>
+                                <option value="dispatch">Hospital Dispatch Log</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="button" id="generateReportBtn" class="primary-btn">Generate Analytics Report</button>
+
+                    <div id="reportPreview" class="report-preview hidden">
+                        <h3 style="color:#2c3e50; margin-bottom:10px;">📊 Official BloodConnect Audit Summary</h3>
+                        <p><strong>Total Available Units:</strong> {{ total_bags }} Bags</p>
+                        <p><strong>Total Dispatched Requests:</strong> {{ total_fulfilled }} Requests</p>
+                        <p style="margin-top:8px; color:#64748B; font-size:13px;">Status: All blood storage units verified within safe temperature thresholds.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/manager.js') }}"></script>
+</body>
+</html>

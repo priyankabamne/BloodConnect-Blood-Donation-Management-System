@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}Register as a Donor | BloodConnect{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/donor.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="donor-wrapper">
+    <div class="register-card" style="max-width: 600px;">
+        <div class="register-header">
+            <h2>Register as a Donor</h2>
+            <p>Join our community and save lives today</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('donor') }}" id="donorRegForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Full Name <span class="req">*</span></label>
+                    <input type="text" name="full_name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Blood Type <span class="req">*</span></label>
+                    <select name="blood_group" required>
+                        <option value="" disabled selected>Select Type</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number <span class="req">*</span></label>
+                    <input type="tel" name="phone" placeholder="e.g. 9876543210" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address <span class="req">*</span></label>
+                    <input type="email" name="email" placeholder="example@gmail.com" required>
+                </div>
+
+                <!-- State Dropdown (Direct HTML Options) -->
+                <div class="form-group">
+                    <label>State <span class="req">*</span></label>
+                    <select name="state" id="stateSelect" onchange="filterDistricts()" required>
+                        <option value="" disabled selected>Select State</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                        <option value="Assam">Assam</option>
+                        <option value="Bihar">Bihar</option>
+                        <option value="Chhattisgarh">Chhattisgarh</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="Haryana">Haryana</option>
+                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                        <option value="Jharkhand">Jharkhand</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                        <option value="Manipur">Manipur</option>
+                        <option value="Meghalaya">Meghalaya</option>
+                        <option value="Mizoram">Mizoram</option>
+                        <option value="Nagaland">Nagaland</option>
+                        <option value="Odisha">Odisha</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Sikkim">Sikkim</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Tripura">Tripura</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Uttarakhand">Uttarakhand</option>
+                        <option value="West Bengal">West Bengal</option>
+                    </select>
+                </div>
+
+                <!-- District Dropdown -->
+                <div class="form-group">
+                    <label>District <span class="req">*</span></label>
+                    <select name="district" id="districtSelect" required>
+                        <option value="" disabled selected>Select State First</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="grid-column: span 2;">
+                    <label>Create Password <span class="req">*</span></label>
+                    <input type="password" name="password" placeholder="Create a strong password" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Complete Registration</button>
+        </form>
+
+        <div class="register-footer">
+            Already a donor? <a href="{{ url_for('login') }}">Login here</a>
+        </div>
+    </div>
+</div>
+
+<!-- Script placed directly inside content block so it always runs -->
+<script>
+const indiaLocations = {
+    "Maharashtra": [
+        "Ahmednagar", "Akola", "Amravati", "Chhatrapati Sambhajinagar",
+        "Beed", "Bhandara", "Buldhana", "Chandrapur", "Dhule", "Gadchiroli",
+        "Gondia", "Hingoli", "Jalgaon", "Jalna", "Kolhapur", "Latur",
+        "Mumbai City", "Mumbai Suburban", "Nagpur", "Nanded", "Nandurbar",
+        "Nashik", "Osmanabad (Dharashiv)", "Palghar", "Parbhani", "Pune",
+        "Raigad", "Ratnagiri", "Sangli", "Satara", "Sindhudurg", "Solapur",
+        "Thane", "Wardha", "Washim", "Yavatmal"
+    ],
+    "Andhra Pradesh": ["Anantapur", "Chittoor", "East Godavari", "Guntur", "Krishna", "Kurnool", "Nellore", "Visakhapatnam"],
+    "Arunachal Pradesh": ["Itanagar", "Tawang", "Ziro", "Pasighat"],
+    "Assam": ["Guwahati", "Dibrugarh", "Jorhat", "Silchar"],
+    "Bihar": ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur"],
+    "Chhattisgarh": ["Raipur", "Bhilai", "Bilaspur", "Korba"],
+    "Delhi": ["Central Delhi", "East Delhi", "New Delhi", "North Delhi", "South Delhi", "West Delhi"],
+    "Goa": ["North Goa", "South Goa"],
+    "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Gandhinagar"],
+    "Haryana": ["Gurugram", "Faridabad", "Panipat", "Ambala", "Karnal"],
+    "Himachal Pradesh": ["Shimla", "Manali", "Dharamshala", "Solan"],
+    "Jharkhand": ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro"],
+    "Karnataka": ["Bengaluru Urban", "Bengaluru Rural", "Mysuru", "Mangaluru", "Belagavi"],
+    "Kerala": ["Thiruvananthapuram", "Kochi", "Kozhikode", "Thrissur"],
+    "Madhya Pradesh": ["Bhopal", "Indore", "Jabalpur", "Gwalior", "Ujjain"],
+    "Manipur": ["Imphal East", "Imphal West", "Thoubal"],
+    "Meghalaya": ["East Khasi Hills (Shillong)", "West Garo Hills (Tura)"],
+    "Mizoram": ["Aizawl", "Lunglei"],
+    "Nagaland": ["Kohima", "Dimapur"],
+    "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Sambalpur"],
+    "Punjab": ["Ludhiana", "Amritsar", "Jalandhar", "Patiala", "Mohali"],
+    "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer"],
+    "Sikkim": ["Gangtok", "Namchi"],
+    "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Salem"],
+    "Telangana": ["Hyderabad", "Warangal", "Nizamabad", "Karimnagar"],
+    "Tripura": ["West Tripura (Agartala)", "Dhalai"],
+    "Uttar Pradesh": ["Lucknow", "Kanpur Nagar", "Varanasi", "Agra", "Prayagraj", "Noida"],
+    "Uttarakhand": ["Dehradun", "Haridwar", "Nainital"],
+    "West Bengal": ["Kolkata", "Howrah", "Darjeeling", "Siliguri"]
+};
+
+function filterDistricts() {
+    const state = document.getElementById("stateSelect").value;
+    const districtSelect = document.getElementById("districtSelect");
+    const districts = indiaLocations[state] || [];
+
+    districtSelect.innerHTML = '<option value="" disabled selected>Select District</option>';
+    districts.forEach(function(dist) {
+        const opt = document.createElement("option");
+        opt.value = dist;
+        opt.textContent = dist;
+        districtSelect.appendChild(opt);
+    });
+}
+</script>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div id="flashAlertData" data-msg="{{ messages[0][1] }}" data-redirect="{{ url_for('login') }}" style="display:none;"></div>
+    <script>
+      const alertBox = document.getElementById("flashAlertData");
+      if (alertBox) {
+          alert(alertBox.getAttribute("data-msg"));
+          window.location.href = alertBox.getAttribute("data-redirect");
+      }
+    </script>
+  {% endif %}
+{% endwith %}
+{% endblock %}
